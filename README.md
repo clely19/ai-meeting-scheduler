@@ -9,9 +9,9 @@ The project is built as a working technical prototype: an iOS Messages extension
 ### iMessage Product Flow
 
 <p align="center">
-  <img width="220" alt="Meeting Scheduler UI inside iMessage" src="https://github.com/user-attachments/assets/dce54fac-bf6c-4cc8-8fb5-bf10b0a8deb6" />
+  <img width="220" alt="Meeting Scheduler conversation in Messages" src="./docs/assets/imessage-scheduler-product-open.png" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img width="220" alt="Filled team standup scheduling form" src="https://github.com/user-attachments/assets/b26d0061-8737-4780-b2e0-05fe8e5db759" />
+  <img width="220" alt="Meeting Scheduler form inside iMessage" src="./docs/assets/imessage-scheduler-product-details.png" />
 </p>
 
 <p align="center">
@@ -25,9 +25,9 @@ The project is built as a working technical prototype: an iOS Messages extension
 These images were created for the project walkthrough and are kept in the repo so the README renders consistently on GitHub.
 
 <p align="center">
-  <img width="260" alt="AI Meeting Scheduler overview slide" src="./docs/assets/imessage-scheduler-carousel-1.png" />
-  <img width="260" alt="Meeting detail form slide" src="./docs/assets/imessage-scheduler-carousel-setup.png" />
-  <img width="260" alt="Agent consensus slide" src="./docs/assets/imessage-scheduler-carousel-consensus.png" />
+  <img width="260" alt="Open the scheduler from the iMessage app drawer" src="./docs/assets/imessage-scheduler-story-open.png" />
+  <img width="260" alt="Add the meeting details in one small form" src="./docs/assets/imessage-scheduler-story-details.png" />
+  <img width="260" alt="Agents compare calendars and find consensus" src="./docs/assets/imessage-scheduler-story-consensus.png" />
 </p>
 
 ## What It Does
