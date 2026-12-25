@@ -14,6 +14,7 @@ from calendar_service.availability_store import (
 from calendar_service.free_slot_calculator import get_free_slots
 from calendar_service.mock_generator import generate_mock_busy_blocks
 from negotiation.orchestrator import NegotiationOrchestrator
+from backend.agents import host_agent
 
 try:
     from api.calendar import AvailabilityRequest, fetch_and_calculate_slots
@@ -34,6 +35,47 @@ except ModuleNotFoundError:
     get_demo_love_count = None
     register_demo_love = None
 
+class TestGenerateInitialProposals:
+    def test_picks_proposed_slot(self, monkeypatch):
+        # Monkeypatch to return two free slots: 10am and 2pm i.e. Fake slots
+        free_slots = [
+                {
+                    "start": "2026-03-02T10:00:00",
+                    "end": "2026-03-02T11:00:00",
+                    "duration_minutes": 60
+                },
+                {
+                    "start": "2026-03-02T14:00:00",
+                    "end": "2026-03-02T15:00:00",
+                    "duration_minutes": 60
+                },
+            ]
+        monkeypatch.setattr(host_agent,"get_availability",lambda *a, **k: free_slots)
+        
+        # return a Fake Gemini Client whose response is a JSON string picking the 2pm slot
+        class FakeResponse:
+            text = '''```json
+            [
+            {
+            "start": "2026-03-02T14:00:00",
+            "end": "2026-03-02T15:00:00"
+            }
+            ]
+            ```'''
+        class FakeModels:
+            def generate_content(self, *a, **k):
+                return FakeResponse()
+                
+        class FakeClient:
+            def __init__(self):
+                self.models = FakeModels()
+                
+        monkeypatch.setattr(host_agent, "_get_gemini_client", lambda *a, **k: FakeClient())
+        
+        # Call `generate_initial_proposals` with num_proposals=1
+        agent = host_agent.HostAgent(user_id="1", display_name="Generate Initial Proposals Test",scheduling_style="Flexible", enable_ai=True, ai_api_key="fake api")
+        result = agent.generate_initial_proposals(session_id= "Generate Initial Proposals Session", meeting_duration= 60, meeting_title= "Generate Initial Proposals Meeting", num_proposals= 1)
+        assert result== [{"start": "2026-03-02T14:00:00","end": "2026-03-02T15:00:00"}]
 
 class FreeSlotCalculatorTests(unittest.TestCase):
     def test_calculates_slots_around_busy_blocks(self):
