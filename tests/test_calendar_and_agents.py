@@ -76,7 +76,7 @@ class TestGenerateInitialProposals:
         # Call `generate_initial_proposals` with num_proposals=1
         agent = host_agent.HostAgent(user_id="1", display_name="Generate Initial Proposals Test",scheduling_style="Flexible", enable_ai=True, ai_api_key="fake api")
         result = agent.generate_initial_proposals(session_id= "Generate Initial Proposals Session", meeting_duration= 60, meeting_title= "Generate Initial Proposals Meeting", num_proposals= 1)
-        assert result== [{"start": "2026-03-02T14:00:00","end": "2026-03-02T15:00:00"}]
+        assert result== [{"start": picked_start,"end": picked_end}]
 
 class FreeSlotCalculatorTests(unittest.TestCase):
     def test_calculates_slots_around_busy_blocks(self):
