@@ -1,6 +1,7 @@
 import sys
 import unittest
 import pytest
+import json
 from pathlib import Path
 from unittest.mock import patch
 
@@ -53,20 +54,15 @@ def free_slots():
     return free_slots
     
 class TestGenerateInitialProposals:
-    def test_picks_proposed_slot(self, monkeypatch, free_slots):
+    @pytest.mark.parametrize("picked_start, picked_end", [("2026-03-02T14:00:00","2026-03-02T15:00:00"), ("2026-03-02T10:00:00","2026-03-02T11:00:00")])
+    
+    def test_picks_proposed_slot(self, monkeypatch, free_slots, picked_start, picked_end):
         # Monkeypatch to return two free slots: 10am and 2pm i.e. Fake slots
         monkeypatch.setattr(host_agent,"get_availability",lambda *a, **k: free_slots)
         
         # return a Fake Gemini Client whose response is a JSON string picking the 2pm slot
         class FakeResponse:
-            text = '''```json
-            [
-            {
-            "start": "2026-03-02T14:00:00",
-            "end": "2026-03-02T15:00:00"
-            }
-            ]
-            ```'''
+            text = "```json\n" + json.dumps([{"start": picked_start,"end": picked_end}]) + "\n```"
         class FakeModels:
             def generate_content(self, *a, **k):
                 return FakeResponse()
