@@ -1,5 +1,6 @@
 import sys
 import unittest
+import pytest
 from pathlib import Path
 from unittest.mock import patch
 
@@ -35,21 +36,25 @@ except ModuleNotFoundError:
     get_demo_love_count = None
     register_demo_love = None
 
+@pytest.fixture
+def free_slots():
+    free_slots = [
+        {
+            "start": "2026-03-02T10:00:00",
+            "end": "2026-03-02T11:00:00",
+            "duration_minutes": 60
+        },
+        {
+            "start": "2026-03-02T14:00:00",
+            "end": "2026-03-02T15:00:00",
+            "duration_minutes": 60
+        },
+    ]
+    return free_slots
+    
 class TestGenerateInitialProposals:
-    def test_picks_proposed_slot(self, monkeypatch):
+    def test_picks_proposed_slot(self, monkeypatch, free_slots):
         # Monkeypatch to return two free slots: 10am and 2pm i.e. Fake slots
-        free_slots = [
-                {
-                    "start": "2026-03-02T10:00:00",
-                    "end": "2026-03-02T11:00:00",
-                    "duration_minutes": 60
-                },
-                {
-                    "start": "2026-03-02T14:00:00",
-                    "end": "2026-03-02T15:00:00",
-                    "duration_minutes": 60
-                },
-            ]
         monkeypatch.setattr(host_agent,"get_availability",lambda *a, **k: free_slots)
         
         # return a Fake Gemini Client whose response is a JSON string picking the 2pm slot
